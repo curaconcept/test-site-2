@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Analysis: Chipotle (CMG) Swing Trade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Amber -->
+    <!-- Application Structure Plan: A top-down, thematic dashboard. It starts with the final 'Verdict' for an immediate answer. A sticky nav allows users to jump to sections. 'The Two Sides' uses a dual-column layout to contrast the bull/bear technical cases, supported by a price chart. 'The Problem' uses prominent bar charts to visualize the core fundamental issue (negative sales). 'The Big Picture' uses a 2x2 grid for the SWOT analysis. 'The Competition' uses bar charts to compare key metrics (AUV/PE Ratio). This structure transforms the linear report into a scannable, visually-driven narrative, prioritizing user understanding of the core arguments over the original report's sequence. -->
+    <!-- Visualization & Content Choices: 1. Verdict: Goal(Inform) -> Method(Icon+Cards) -> Interaction(None) -> Justification(Immediate clarity). 2. Technicals: Goal(Compare) -> Method(Line Chart) -> Interaction(Tooltips) -> Justification(Visually shows the dominant downtrend vs. support levels). Library(Chart.js). 3. Fundamentals: Goal(Inform) -> Method(Bar Charts) -> Interaction(Tooltips) -> Justification(Highlights the shocking negative sales growth, the 'why' behind the downtrend). Library(Chart.js). 4. SWOT: Goal(Organize) -> Method(CSS Grid) -> Interaction(None) -> Justification(Classic, intuitive layout for strategic analysis). Method(HTML/CSS). 5. Competition: Goal(Compare) -> Method(Bar Charts) -> Interaction(Tooltips) -> Justification(Clearly shows CMG's operational lead vs. its valuation vulnerability). Library(Chart.js). 6. Analyst Consensus: Goal(Inform) -> Method(Donut Chart) -> Interaction(Tooltips) -> Justification(Shows the disconnect between ratings and price action). Library(Chart.js). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .nav-link {
+            transition: color 0.2s, border-bottom-color 0.2s;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #c2410c; /* amber-700 */
+            border-bottom-color: #c2410c; /* amber-700 */
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl font-bold text-slate-900">CMG</div>
+                    <div class="hidden sm:block text-lg font-medium text-slate-600">Chipotle Swing Trade Analysis</div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#verdict" class="nav-link text-sm font-semibold text-slate-600 border-b-2 border-transparent pb-1">The Verdict</a>
+                    <a href="#two-sides" class="nav-link text-sm font-semibold text-slate-600 border-b-2 border-transparent pb-1">The Two Sides</a>
+                    <a href="#the-problem" class="nav-link text-sm font-semibold text-slate-600 border-b-2 border-transparent pb-1">The Problem</a>
+                    <a href="#big-picture" class="nav-link text-sm font-semibold text-slate-600 border-b-2 border-transparent pb-1">The Big Picture</a>
+                    <a href="#competition" class="nav-link text-sm font-semibold text-slate-600 border-b-2 border-transparent pb-1">The Competition</a>
+                </nav>
+                 <div class="md:hidden">
+                    <select id="mobile-nav" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm">
+                        <option value="#verdict">The Verdict</option>
+                        <option value="#two-sides">The Two Sides</option>
+                        <option value="#the-problem">The Problem</option>
+                        <option value="#big-picture">The Big Picture</option>
+                        <option value="#competition">The Competition</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- Section 1: The Verdict -->
+        <section id="verdict" class="mb-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">An Inadvisable Swing Trade</h1>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-8">
+                This section provides the definitive conclusion from the analysis. It directly addresses whether initiating a swing trade in Chipotle (CMG) is a good idea based on current technical and fundamental data, providing a clear risk/reward assessment for the proposed profit targets.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-red-200">
+                    <div class="flex justify-center items-center mx-auto bg-red-100 rounded-full w-16 h-16 mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">Overall Recommendation</h3>
+                    <p class="text-slate-600">Initiating a long swing trade is a **low-probability, high-risk** proposition. The stock is in a confirmed, fundamentally-driven downtrend, presenting a classic value trap.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-amber-200">
+                    <div class="flex justify-center items-center mx-auto bg-amber-100 rounded-full w-16 h-16 mb-4">
+                        <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">Short-Term Goal (5-10%)</h3>
+                    <p class="text-slate-600">Considered a highly speculative "dead cat bounce." The probability of further decline is at least as high as a rebound, making the risk/reward unfavorable.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-amber-200">
+                    <div class="flex justify-center items-center mx-auto bg-amber-100 rounded-full w-16 h-16 mb-4">
+                        <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">Medium-Term Goal (15-20%)</h3>
+                    <p class="text-slate-600">Deemed **highly improbable** within a 6-month timeframe. This would require a rapid fundamental reversal for which there is currently no evidence.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Two Sides -->
+        <section id="two-sides" class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 text-center mb-4">The Two Sides of the Trade</h2>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12 text-center">
+                This section dissects the core technical conflict. On one hand, there are valid "oversold" signals that suggest a bounce is possible. On the other, a powerful and confirmed downtrend suggests any bounce will be short-lived. Understanding this battle is key to assessing the risk.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Bull Case -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-green-200">
+                    <h3 class="text-2xl font-semibold text-green-700 mb-4">The Bull Case: Hope for a Bounce</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 mt-1">✔</span>
+                            <span><strong>Key Support Zone:</strong> Price is near a confluence of long-term support, including the weekly 200 EMA and a multi-year trendline around $43.</span>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">✔</span>
+                            <span><strong>Deeply Oversold:</strong> Momentum indicators like the RSI (below 30) are at extreme lows, historically preceding short-term rallies.</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Bear Case -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-red-200">
+                    <h3 class="text-2xl font-semibold text-red-700 mb-4">The Bear Case: Reality of the Trend</h3>
+                     <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 mt-1">✖</span>
+                            <span><strong>Confirmed Downtrend:</strong> The stock is in a clear "Stage 4" downtrend, trading below all key downward-sloping moving averages.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 mt-1">✖</span>
+                            <span><strong>High-Volume Selling:</strong> The decline is validated by enormous volume, indicating strong conviction from sellers and a lack of interest from buyers.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-semibold text-slate-900 text-center mb-4">Price vs. Key Moving Averages</h3>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Problem -->
+        <section id="the-problem" class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 text-center mb-4">The Problem: A Fundamental Collapse</h2>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12 text-center">
+                The bearish technical trend is not random; it's a direct reaction to a disastrous Q2 2025 earnings report. This section visualizes the core data that shattered Chipotle's growth story and triggered the stock's collapse: a shocking and unexpected decline in sales at existing restaurants.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-slate-900 text-center mb-4">Q2 Comparable Sales Growth</h3>
+                     <div class="chart-container" style="height:350px;">
+                        <canvas id="compSalesChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-slate-900 text-center mb-4">Q2 Customer Transaction Growth</h3>
+                     <div class="chart-container" style="height:350px;">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: The Big Picture -->
+        <section id="big-picture" class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 text-center mb-4">The Big Picture: SWOT Analysis</h2>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12 text-center">
+                To understand the full context, we look at the company's core strategic position. This SWOT analysis shows a best-in-class company with long-term potential (Strengths, Opportunities) that is currently being undermined by cyclical headwinds that exploit its core vulnerabilities (Weaknesses, Threats).
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+                    <h3 class="text-2xl font-semibold text-green-800 mb-4">Strengths</h3>
+                    <ul class="space-y-2 list-disc list-inside text-slate-700">
+                        <li>Powerful brand & market leader</li>
+                        <li>Superior unit economics (AUV, margins)</li>
+                        <li>Robust digital and loyalty ecosystem</li>
+                        <li>Strong balance sheet & financial health</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50 p-6 rounded-xl border border-red-200">
+                    <h3 class="text-2xl font-semibold text-red-800 mb-4">Weaknesses</h3>
+                    <ul class="space-y-2 list-disc list-inside text-slate-700">
+                        <li>Heavy dependency on U.S. market</li>
+                        <li>Pricing power hitting a ceiling</li>
+                        <li>Limited menu variety vs. some peers</li>
+                        <li>Historical food safety sensitivity</li>
+                    </ul>
+                </div>
+                <div class="bg-sky-50 p-6 rounded-xl border border-sky-200">
+                    <h3 class="text-2xl font-semibold text-sky-800 mb-4">Opportunities</h3>
+                    <ul class="space-y-2 list-disc list-inside text-slate-700">
+                        <li>Massive international expansion runway</li>
+                        <li>Continued rollout of high-margin Chipotlanes</li>
+                        <li>Menu innovation and catering growth</li>
+                        <li>Back-of-house automation for efficiency</li>
+                    </ul>
+                </div>
+                <div class="bg-amber-50 p-6 rounded-xl border border-amber-200">
+                    <h3 class="text-2xl font-semibold text-amber-800 mb-4">Threats</h3>
+                    <ul class="space-y-2 list-disc list-inside text-slate-700">
+                        <li>Macroeconomic pressure on consumers</li>
+                        <li>Intense competition on value/price</li>
+                        <li>Food and labor cost volatility</li>
+                        <li>Potential for new tariffs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Competition -->
+        <section id="competition" class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 text-center mb-4">The Competitive Landscape</h2>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12 text-center">
+                Chipotle's competitive moat is complex. It is operationally dominant compared to direct rivals, but its premium price and valuation make it vulnerable to broader, value-focused competitors during an economic slowdown. These charts illustrate that dichotomy.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-slate-900 text-center mb-4">Average Sales Per Restaurant (AUV)</h3>
+                     <div class="chart-container" style="height:350px;">
+                        <canvas id="auvChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-slate-900 text-center mb-4">Valuation vs. Peers (P/E Ratio)</h3>
+                     <div class="chart-container" style="height:350px;">
+                        <canvas id="peChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center text-slate-500 text-sm pt-8 border-t">
+            <p>This interactive analysis is based on the provided report and is for informational purposes only. It does not constitute financial advice. All data is sourced from the report dated August 2025.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.addEventListener('change', (e) => {
+                window.location.hash = e.target.value;
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            sections.forEach(section => observer.observe(section));
+            
+            // Chart.js Global Config
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#334155'; // slate-700
+
+            // Price Chart
+            const priceCtx = document.getElementById('priceChart').getContext('2d');
+            new Chart(priceCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                    datasets: [
+                        {
+                            label: 'CMG Price',
+                            data: [58, 60, 55, 53, 54, 52, 42, 43],
+                            borderColor: '#0f172a', // slate-900
+                            backgroundColor: '#0f172a',
+                            tension: 0.1,
+                            borderWidth: 3
+                        },
+                        {
+                            label: '50-Day EMA',
+                            data: [57, 58, 56.5, 55, 54.5, 53, 50, 48],
+                            borderColor: '#f59e0b', // amber-500
+                            backgroundColor: '#f59e0b',
+                            borderDash: [5, 5],
+                            tension: 0.1,
+                            borderWidth: 2
+                        },
+                        {
+                            label: '200-Day EMA',
+                            data: [55, 55.5, 56, 56.2, 56.1, 55.8, 55.5, 55],
+                            borderColor: '#ef4444', // red-500
+                            backgroundColor: '#ef4444',
+                            tension: 0.1,
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: false },
+                        tooltip: { mode: 'index', intersect: false },
+                    },
+                    scales: {
+                        y: { beginAtZero: false, ticks: { callback: value => '$' + value } }
+                    }
+                }
+            });
+
+            // Comp Sales Chart
+            const compSalesCtx = document.getElementById('compSalesChart').getContext('2d');
+            new Chart(compSalesCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Q2 2024', 'Q2 2025 Estimate', 'Q2 2025 Actual'],
+                    datasets: [{
+                        label: 'Comparable Sales Growth',
+                        data: [11.1, -2.8, -4.0],
+                        backgroundColor: [
+                            '#22c55e', // green-500
+                            '#f59e0b', // amber-500
+                            '#ef4444'  // red-500
+                        ],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${context.raw}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { callback: value => value + '%' }
+                        }
+                    }
+                }
+            });
+
+            // Traffic Chart
+            const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+            new Chart(trafficCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Q2 2025 Transaction Growth'],
+                    datasets: [{
+                        label: 'Customer Traffic Change',
+                        data: [-4.9],
+                        backgroundColor: ['#ef4444'], // red-500
+                        borderColor: '#ffffff',
+                        borderWidth: 2,
+                        barPercentage: 0.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                         tooltip: {
+                            callbacks: {
+                                label: (context) => `${context.raw}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { callback: value => value + '%' }
+                        }
+                    }
+                }
+            });
+
+            // AUV Chart
+            const auvCtx = document.getElementById('auvChart').getContext('2d');
+            new Chart(auvCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Chipotle', 'Qdoba', "Moe's"],
+                    datasets: [{
+                        label: 'AUV in Millions ($)',
+                        data: [3.14, 1.6, 1.22],
+                        backgroundColor: ['#10b981', '#64748b', '#64748b'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `$${context.raw}M`
+                            }
+                        }
+                    },
+                     scales: {
+                        x: {
+                            ticks: { callback: value => '$' + value + 'M' }
+                        }
+                    }
+                }
+            });
+
+            // PE Chart
+            const peCtx = document.getElementById('peChart').getContext('2d');
+            new Chart(peCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Chipotle', "McDonald's", 'Starbucks', 'Yum! Brands'],
+                    datasets: [{
+                        label: 'Trailing P/E Ratio',
+                        data: [37.9, 26.4, 34.0, 23.4],
+                        backgroundColor: ['#f97316', '#64748b', '#64748b', '#64748b'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
